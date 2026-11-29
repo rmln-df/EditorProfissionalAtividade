@@ -1514,7 +1514,6 @@ Proporção de ocorrências"></textarea>
         
         let rawAlts = [q.altA, q.altB, q.altC, q.altD, q.altE];
         let alternativasValidas = rawAlts.filter(alt => alt && typeof alt === 'string' && alt.trim() !== '');
-        alternativasValidas.sort((a, b) => a.trim().localeCompare(b.trim(), 'pt-BR'));
 
         if (alternativasValidas.length > 0) {
           const orientacao = q.orientacaoAlternativas === "vertical" ? "vertical" : "horizontal";
