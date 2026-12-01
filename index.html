@@ -1,12 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  
-  
-    <meta name="color-scheme" content="light only">
-
-  
-  
+  <meta name="color-scheme" content="light only">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prova IA - Editor Profissional</title>
@@ -19,11 +14,9 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
 
   <style>
-  
-  
-     html {
-    color-scheme: light only;
-  }
+    html {
+      color-scheme: light only;
+    }
   
     *, *::before, *::after { box-sizing: border-box; }
     body { font-family: Arial, sans-serif; background-color: #525659; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; overflow-x: hidden; }
@@ -173,21 +166,6 @@
     .associar-editor-coluna strong { display:block; color:#1b365d; margin-bottom:6px; }
     .associar-editor-coluna textarea { min-height:145px; margin-bottom:0; }
     .associar-documento {
-      display: grid;
-      /* Mantém as duas colunas lado a lado mesmo quando a questão ocupa meia página. */
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: start;
-      gap: 10px;
-      width: 100%;
-      margin: 8px 0;
-      box-sizing: border-box;
-    }
-    /* Só empilha em telas realmente estreitas; na folha A4, prioriza lado a lado. */
-    @media screen and (max-width: 340px) {
-      .associar-documento { grid-template-columns: minmax(0, 1fr); }
-    }
-        .associar-documento-coluna { min-width: 0; overflow-wrap: anywhere; padding: 0; }
-        .associar-documento {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: start;
@@ -407,8 +385,6 @@
       padding: 0 0 20px;
     }
     #bancoQuestoes > .card {
-      /* No tablet/desktop, o Banco ocupa praticamente toda a largura disponível,
-         mantendo apenas uma pequena margem lateral. */
       width: calc(100% - 32px) !important;
       max-width: none !important;
       min-width: 0 !important;
@@ -422,7 +398,6 @@
     }
 
     @media(min-width: 769px) {
-      /* Tablet e telas maiores: Banco de Questões realmente expansivo. */
       #bancoQuestoes {
         width: 100% !important;
         max-width: none !important;
@@ -457,7 +432,7 @@
       .editor { padding: 10px; }
       .item-salvo { flex-direction: column; align-items: flex-start; gap: 10px; }
     }
-      /* Impressão / salvar como PDF pelo serviço nativo do Android ou navegador. */
+
     @page { size: A4 portrait; margin: 0; }
     @media print {
       html, body { width:210mm !important; min-width:210mm !important; margin:0 !important; padding:0 !important; background:#fff !important; overflow:visible !important; display:block !important; }
@@ -565,10 +540,10 @@
     <!-- EDITOR DE PROVA -->
     <div id="editor" style="display:none;">
       
-      <!-- CARD DADOS DA PROVA -->
+      <!-- CARD DADOS DO CABEÇALHO -->
       <div class="card">
-        <div class="card-titulo" id="tituloDados" onclick="alternarCard('dadosProva','tituloDados','📄 Dados da Prova')">
-          📄 Dados da Prova ▶
+        <div class="card-titulo" id="tituloDados" onclick="alternarCard('dadosProva','tituloDados','✏️ Preencher Cabeçalho da Prova')">
+          ✏️ Preencher Cabeçalho da Prova ▶
         </div>
         <div class="card-conteudo" id="dadosProva" style="display:none;">
           <div class="editor">
@@ -653,7 +628,7 @@
             <div id="secaoSubquestoes" class="subquestoes-editor" style="display:none;">
               <label for="subquestoes" style="margin-top:0;">Subquestões / Itens (a, b, c...)</label>
               <textarea id="subquestoes" placeholder="Os itens serão colocadas automaticamente. Você pode digitar apenas o texto, sem a letra." oninput="atualizarPreviewLatex()"></textarea>
-              <small> <!--As letras serão colocadas automaticamente. Você pode digitar apenas o texto, sem a letra. Ex.: “Calcule x” → <strong>a) Calcule x</strong>.-->  </small>
+              <small></small>
               <div id="subquestoesConfig" class="subquestoes-config" style="display:none;">
                 <div style="font-size:8.5pt; font-weight:bold; color:#1b365d; margin-bottom:7px;">Espaço para cada item:</div>
                 <div id="listaEspacosSubquestoes"></div>
@@ -760,8 +735,6 @@
               <!-- ÁREA DE FIGURAS GEOMÉTRICAS PARAMETRIZADAS -->
             <details class="painel-recolhivel geometry"><summary>📐 Inserir Figura Geométrica com Medidas</summary><div class="painel-recolhivel-conteudo" style="border:1px solid #2b6cb0; padding:12px; border-radius:6px; margin:8px 0 12px; background:#f0f4f8;">
               
-
-              <!-- Figura: largura total do painel -->
               <select id="figuraTipo" onchange="atualizarCamposFigura()" style="display:block; width:100%; box-sizing:border-box; padding:10px; border-radius:6px; border:1px solid #ccc; margin-bottom:8px;">
                 <option value="">Selecione a figura...</option>
                 <optgroup label="📐 Figuras Planas">
@@ -792,7 +765,6 @@
                 </optgroup>
               </select>
 
-              <!-- Os três campos de medidas ficam um abaixo do outro -->
               <div class="figura-medidas-verticais">
                 <div id="campoFiguraBase">
                   <input type="text" id="figuraBase" placeholder="Base (ex: 10 cm)" style="width:100%; box-sizing:border-box; padding:10px; border-radius:6px; border:1px solid #ccc; margin-bottom:8px;">
@@ -805,7 +777,6 @@
                 </div>
               </div>
 
-              <!-- Ângulos: cada linha mantém Ângulo + Vértice, e novas linhas são adicionadas abaixo -->
               <div id="campoFiguraAngulos" style="display:none; width:100%; box-sizing:border-box;">
                 <div id="listaAngulosFigura">
                   <div class="linha-angulo-figura" style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:6px; margin-bottom:8px;">
@@ -881,8 +852,7 @@
               <strong style="color:#1b365d; display:block; margin-bottom:8px;">🔗 Monte as duas colunas</strong>
               <small style="display:block; color:#4a5568; margin-bottom:10px;">Digite um item por linha. Na primeira coluna, escolha números (1, 2, 3...) ou algarismos romanos (I, II, III...). Na segunda coluna, cada item aparecerá com parênteses vazios para o aluno preencher.</small>
               
-              
-                            <label for="estiloNumeracaoColunaA">Identificação da primeira coluna</label>
+              <label for="estiloNumeracaoColunaA">Identificação da primeira coluna</label>
               <select id="estiloNumeracaoColunaA" style="margin-bottom:10px;">
                 <option value="ordinal">Números: 1, 2, 3...</option>
                 <option value="romano">Romanos: I, II, III...</option>
@@ -941,9 +911,11 @@ Proporção de ocorrências"></textarea>
         </div>
       </div>
 
-      <!-- CARD QUESTÕES ADICIONADAS -->
+      <!-- CARD QUESTÕES ADICIONADAS (REDEFINIDO O BOTÃO DE TÍTULO) -->
       <div class="card">
-        <div class="card-titulo">📋 Questões Adicionadas</div>
+        <div class="card-titulo" style="cursor:pointer;" onclick="abrirBancoQuestoes()">
+          📋 Questões Adicionadas ▶
+        </div>
         <div class="card-conteudo">
           
           <div class="sticky-banco-header">
@@ -1008,7 +980,7 @@ Proporção de ocorrências"></textarea>
       const simbolosMoeda = [];
 
       html = html.replace(/R\$(?=\s*\d)/gi, function(match) {
-        const marcador = `\uE000MOEDA${simbolosMoeda.length}\uE001`;
+        const marcador = `MOEDA${simbolosMoeda.length}`;
         simbolosMoeda.push(match);
         return marcador;
       });
@@ -1036,7 +1008,7 @@ Proporção de ocorrências"></textarea>
       });
 
       simbolosMoeda.forEach(function(simbolo, indice) {
-        const marcador = `\uE000MOEDA${indice}\uE001`;
+        const marcador = `MOEDA${indice}`;
         html = html.split(marcador).join(simbolo);
       });
 
@@ -1084,7 +1056,6 @@ Proporção de ocorrências"></textarea>
             input.value = "";
             return;
           }
-          // Fundo branco evita transparências pretas no PDF; dimensões limitadas reduzem o peso do arquivo.
           contexto.fillStyle = "#ffffff";
           contexto.fillRect(0, 0, canvas.width, canvas.height);
           contexto.drawImage(imagem, 0, 0, canvas.width, canvas.height);
@@ -1093,8 +1064,6 @@ Proporção de ocorrências"></textarea>
           let largura = document.getElementById("larguraImagemEnunciado")?.value || "75%";
           let tagImagem;
           if (alinhamento === "esquerda" || alinhamento === "direita") {
-            // O marcador permite renderizar figura e enunciado em colunas reais,
-            // independente de a imagem ter sido inserida antes ou depois do texto.
             const larguraPercentual = Math.min(parseFloat(largura) || 25, 50);
             tagImagem = `<img data-enunciado-img="${alinhamento}" src="${dataUrl}" alt="Figura da questão" style="width:${larguraPercentual}%; max-width:50%; max-height:160mm; height:auto; object-fit:contain;">`;
           } else {
@@ -1132,8 +1101,6 @@ Proporção de ocorrências"></textarea>
       const textarea = document.getElementById("enunciado");
       if (!textarea) return;
       const origem = textarea.value;
-      // Remove apenas as imagens escolhidas pelo usuário neste painel;
-      // não altera texto, LaTeX nem SVGs das figuras geométricas.
       const limpo = origem.replace(/<div style="text-align:center; margin:8px 0;"><img src="data:image[^"]+" alt="Figura da questão" style="[^"]+"><\/div>/g, "")
         .replace(/<img data-enunciado-img="(?:esquerda|direita)" src="data:image[^"]+" alt="Figura da questão" style="[^"]+">/g, "")
         .replace(/\n{3,}/g, "\n\n");
@@ -1163,7 +1130,6 @@ Proporção de ocorrências"></textarea>
       const preview = document.getElementById("latexPreview");
       if (!preview) return;
 
-      // Mantém os controles de espaço das subquestões sincronizados com os itens digitados.
       atualizarEspacosSubquestoesUI();
 
       const obterValor = (id) => document.getElementById(id)?.value || "";
@@ -1191,9 +1157,9 @@ Proporção de ocorrências"></textarea>
         calculo: !!document.getElementById("calculo")?.checked
       };
 
-      // Usa o mesmo renderizador da prova para a prévia refletir cada tipo de questão.
       preview.innerHTML = gerarHtmlQuestao(questaoPreview, null);
     }
+
     function atualizarPreviewGabarito() {
       const texto = document.getElementById("gabarito").value;
       const preview = document.getElementById("latexPreviewGabarito");
@@ -1229,7 +1195,7 @@ Proporção de ocorrências"></textarea>
       atualizarPreviewLogoInstituicao();
 
       document.getElementById("dadosProva").style.display = "none";
-      document.getElementById("tituloDados").innerHTML = "📄 Dados da Prova ▶";
+      document.getElementById("tituloDados").innerHTML = "✏️ Preencher Cabeçalho da Prova ▶";
 
       document.getElementById("novaQuestao").style.display = "none";
       document.getElementById("tituloQuestao").innerHTML = "➕ Nova Questão / Edição ▶";
@@ -1262,6 +1228,9 @@ Proporção de ocorrências"></textarea>
     function abrirBancoQuestoes() {
       renderizarBancoQuestoes();
       document.getElementById("menuPrincipal").style.display = "none";
+      document.getElementById("editor").style.display = "none";
+      document.getElementById("provasSalvas").style.display = "none";
+      document.getElementById("configuracoes").style.display = "none";
       document.getElementById("bancoQuestoes").style.display = "block";
     }
 
@@ -1350,7 +1319,6 @@ Proporção de ocorrências"></textarea>
     }
 
     function indiceParaLetra(indice) {
-      // 0=a, 1=b, ... 25=z, 26=aa, 27=ab...
       let n = Number(indice) + 1;
       let letra = '';
       while (n > 0) {
@@ -1377,7 +1345,6 @@ Proporção de ocorrências"></textarea>
       const lista = document.getElementById("listaEspacosSubquestoes");
       if (!campo || !config || !lista) return;
 
-      // Ao reconstruir os seletores de espaço, conserva as escolhas que já estavam no formulário.
       if (!Array.isArray(valoresExistentes) || valoresExistentes.length === 0) {
         valoresExistentes = Array.from(document.querySelectorAll('.espaco-subquestao')).map(el => el.value);
       }
@@ -1436,8 +1403,7 @@ Proporção de ocorrências"></textarea>
       return resultado;
     }
     
-    
-        function marcadorColunaA(indice, estilo) {
+    function marcadorColunaA(indice, estilo) {
       if (estilo === "romano") return numeroRomano(indice) + ".";
       if (estilo === "letra") return indiceParaLetra(indice) + ".";
       return String(indice + 1) + ".";
@@ -1452,7 +1418,6 @@ Proporção de ocorrências"></textarea>
     function gerarHtmlEnunciadoComImagem(enunciado) {
       const bruto = String(enunciado || "");
       const imagensLaterais = [];
-      // Compatível com as novas imagens marcadas e com imagens laterais do arquivo anterior.
       const textoSemImagens = bruto.replace(/<img\b[^>]*>/gi, (tag) => {
         const marcador = tag.match(/\bdata-enunciado-img=["'](esquerda|direita)["']/i);
         const estilo = tag.match(/\bstyle=["']([^"']*)["']/i);
@@ -1487,7 +1452,7 @@ Proporção de ocorrências"></textarea>
         html += gerarHtmlSubquestoes(q);
       }
       
-            if (q.tipo === "relacionar") {
+      if (q.tipo === "relacionar") {
         const colunaA = Array.isArray(q.colunaA) ? q.colunaA : [];
         const colunaB = Array.isArray(q.colunaB) ? q.colunaB : [];
         const estilo = q.estiloNumeracaoColunaA || "ordinal";
@@ -1580,8 +1545,6 @@ Proporção de ocorrências"></textarea>
         altA, altB, altC, altD, altE, corretaMultipla, orientacaoAlternativas, respostaCE, respostaVF, subquestoes, subquestoesEspacos, colunaA, colunaB, estiloNumeracaoColunaA
       };
 
-      // Edição iniciada diretamente pelo Banco de Questões:
-      // atualiza somente o registro salvo no banco, sem inserir/alterar a prova atual.
       if (questaoBancoEmEdicaoId !== null) {
         dadosQuestao.id = questaoBancoEmEdicaoId;
         dadosQuestao.bancoId = questaoBancoEmEdicaoId;
@@ -1671,6 +1634,7 @@ Proporção de ocorrências"></textarea>
 
       document.getElementById("novaQuestao").scrollIntoView({ behavior: 'smooth' });
     }
+
     function cancelarEdicao() {
       questaoEmEdicaoId = null;
       questaoBancoEmEdicaoId = null;
@@ -1723,28 +1687,25 @@ Proporção de ocorrências"></textarea>
       }
     }
      
-         function moverQuestao(id, direcao) {
+    function moverQuestao(id, direcao) {
       const index = questoesArray.findIndex(q => q.id === id);
       if (index === -1) return;
 
       const novoIndex = index + direcao;
 
-      // Verifica se o novo índice está dentro dos limites do array
       if (novoIndex < 0 || novoIndex >= questoesArray.length) return;
 
-      // Troca a posição das questões no array
       const temp = questoesArray[index];
       questoesArray[index] = questoesArray[novoIndex];
       questoesArray[novoIndex] = temp;
 
-      // Atualiza a lista na tela e reflete na paginação automaticamente
       renderizarListaEditor();
       if (typeof paginarDocumento === "function") {
         paginarDocumento();
       }
     }
 
-        function renderizarListaEditor() {
+    function renderizarListaEditor() {
       let lista = document.getElementById("listaQuestoes");
       if (questoesArray.length === 0) {
         lista.innerHTML = '<p style="color:#777;text-align:center;">Nenhuma questão adicionada.</p>';
@@ -1758,7 +1719,6 @@ Proporção de ocorrências"></textarea>
 
         let textoGabarito = q.gabarito ? formatarTextoLatex(q.gabarito) : "<em style='color:#888;'>Gabarito não informado.</em>";
 
-        // Desabilita a seta "Subir" na primeira questão e "Descer" na última
         let btnSubirDisabled = idx === 0 ? "opacity: 0.4; cursor: not-allowed;" : "";
         let btnDescerDisabled = idx === questoesArray.length - 1 ? "opacity: 0.4; cursor: not-allowed;" : "";
 
@@ -2013,8 +1973,8 @@ Proporção de ocorrências"></textarea>
         </button>
       `;
     }
-    
-        function renderizarBancoQuestoes() {
+
+    function renderizarBancoQuestoes() {
       let lista = document.getElementById("listaBancoQuestoes");
       let banco = JSON.parse(localStorage.getItem("bancoQuestoes") || "[]");
 
@@ -2059,61 +2019,6 @@ Proporção de ocorrências"></textarea>
           }
         });
       });
-    }
-
-        function editarQuestaoBancoDireto(id) {
-      const banco = JSON.parse(localStorage.getItem("bancoQuestoes") || "[]");
-      const q = banco.find(item => Number(item.id) === Number(id));
-      if (!q) {
-        alert("Questão não encontrada no Banco de Questões.");
-        return;
-      }
-
-      questaoBancoEmEdicaoId = Number(id);
-      questaoEmEdicaoId = null;
-
-      document.getElementById("titulo").value = q.titulo || "";
-      document.getElementById("enunciado").value = q.enunciado || "";
-      document.getElementById("subquestoes").value = Array.isArray(q.subquestoes) ? q.subquestoes.join("\n") : "";
-      atualizarEspacosSubquestoesUI(Array.isArray(q.subquestoesEspacos) ? q.subquestoesEspacos : []);
-      document.getElementById("tipo").value = (q.tipo === "dissertativa" && Array.isArray(q.subquestoes) && q.subquestoes.length) ? "subquestoes" : (q.tipo || "dissertativa");
-      document.getElementById("gabarito").value = q.gabarito || "";
-      document.getElementById("espaco").value = q.espaco || "0";
-      document.getElementById("calculo").checked = !!q.calculo;
-      document.getElementById("altA").value = q.altA || "";
-      document.getElementById("altB").value = q.altB || "";
-      document.getElementById("altC").value = q.altC || "";
-      document.getElementById("altD").value = q.altD || "";
-      document.getElementById("altE").value = q.altE || "";
-      document.getElementById("corretaMultipla").value = q.corretaMultipla || "";
-      document.getElementById("orientacaoAlternativas").value = q.orientacaoAlternativas === "vertical" ? "vertical" : "horizontal";
-      document.getElementById("respostaCE").value = q.respostaCE || "";
-      document.getElementById("respostaVF").value = q.respostaVF || "";
-      document.getElementById("colunaA").value = Array.isArray(q.colunaA) ? q.colunaA.join("\n") : "";
-      document.getElementById("colunaB").value = Array.isArray(q.colunaB) ? q.colunaB.join("\n") : "";
-      document.getElementById("estiloNumeracaoColunaA").value = q.estiloNumeracaoColunaA || "ordinal";
-      document.getElementById("gabaritoAssociar").value = q.tipo === "relacionar" ? (q.gabarito || "") : "";
-
-      alternarCamposTipo();
-      atualizarPreviewLatex();
-      atualizarPreviewGabarito();
-
-      document.getElementById("bancoQuestoes").style.display = "none";
-      document.getElementById("editor").style.display = "block";
-
-      const card = document.getElementById("novaQuestao");
-      if (card.style.display === "none") {
-        alternarCard('novaQuestao','tituloQuestao','➕ Nova Questão / Edição');
-      }
-
-      document.getElementById("container-btn-salvar").innerHTML = `
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn" style="background:#2b6cb0; color:white; flex:1; min-width:180px; padding:12px;" onclick="adicionarOuSalvarQuestao()">💾 Salvar Alterações no Banco</button>
-          <button class="btn" style="background:#718096; color:white; flex:1; min-width:180px; padding:12px;" onclick="cancelarEdicaoBanco()">❌ Cancelar Edição</button>
-        </div>
-      `;
-
-      document.getElementById("novaQuestao").scrollIntoView({ behavior: 'smooth' });
     }
 
     function selecionarTodasQuestoes() {
@@ -2286,8 +2191,6 @@ Proporção de ocorrências"></textarea>
           } else {
             coluna.removeChild(questaoElem);
 
-            // Em duas colunas, tenta primeiro a coluna direita; em coluna única,
-            // ou após preencher a segunda coluna, continua na próxima folha.
             if (colunas.length > 1 && colunaAtual === 0) {
               colunaAtual = 1;
             } else {
@@ -2404,6 +2307,7 @@ Proporção de ocorrências"></textarea>
       if (btnPrev) btnPrev.disabled = (paginaAtual === 0);
       if (btnNext) btnNext.disabled = (paginaAtual === paginas.length - 1);
     }
+
     function irParaPagina(index) {
       const paginas = document.querySelectorAll('.a4-page');
       if (index < 0 || index >= paginas.length) return;
@@ -2412,7 +2316,6 @@ Proporção de ocorrências"></textarea>
       paginas[paginaAtual].scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    /* REDIMENSIONAMENTO MOBILE ORIGINAL: encaixa a folha A4 sem alterar seu layout interno. */
     function ajustarEscolaMobile() {
       const paginas = document.querySelectorAll(".a4-page");
       const margemSeguranca = 24;
@@ -2606,7 +2509,6 @@ Proporção de ocorrências"></textarea>
         if (document.fonts && document.fonts.ready) {
           try { await document.fonts.ready; } catch (e) {}
         }
-        // Espera dois frames para o WebView recalcular layout depois de remover a escala móvel.
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const imagens = Array.from(elemento.querySelectorAll('img'));
         await Promise.all(imagens.map(img => {
@@ -2628,7 +2530,6 @@ Proporção de ocorrências"></textarea>
         });
 
         for (let i = 0; i < paginas.length; i++) {
-          // Captura um clone em tamanho A4 real. Não usa o elemento reduzido para caber no celular.
           const areaCaptura = document.createElement('div');
           areaCaptura.setAttribute('aria-hidden', 'true');
           areaCaptura.style.cssText = 'position:fixed;left:-12000px;top:0;width:210mm;height:297mm;overflow:hidden;background:#ffffff;z-index:-1;';
@@ -2821,7 +2722,6 @@ Proporção de ocorrências"></textarea>
       if (!lista) return;
 
       const linhas = lista.querySelectorAll(".linha-angulo-figura");
-      const ultima = linhas[linhas.length - 1];
       const nova = document.createElement("div");
       nova.className = "linha-angulo-figura";
       nova.style.cssText = "display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:6px; margin-bottom:8px;";
@@ -2847,7 +2747,6 @@ Proporção de ocorrências"></textarea>
       });
     }
 
-
     document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll("#listaAngulosFigura .btn-remover-angulo").forEach((botao) => {
         botao.addEventListener("click", () => {
@@ -2863,7 +2762,6 @@ Proporção de ocorrências"></textarea>
       const tipo = document.getElementById("figuraTipo")?.value;
       if (tipo) atualizarCamposFigura();
 
-      // Atualiza a prévia completa conforme cada campo da questão é editado.
       const camposPrevia = [
         "titulo", "tipo", "enunciado", "subquestoes", "altA", "altB", "altC", "altD", "altE",
         "orientacaoAlternativas", "respostaCE", "respostaVF", "colunaA", "colunaB",
@@ -2904,8 +2802,6 @@ Proporção de ocorrências"></textarea>
       const extra = document.getElementById("figuraExtra").value;
       const angulos = obterAngulosFigura();
 
-      // Todos os ângulos preenchidos são enviados juntos para um único SVG.
-      // Portanto, 3 linhas = 3 marcações no mesmo polígono.
       const svgHtml = geradorSVGFigura(tipo, base, altura, extra, angulos);
       const textarea = document.getElementById("enunciado");
       textarea.value += "\n" + svgHtml + "\n";
@@ -2913,8 +2809,6 @@ Proporção de ocorrências"></textarea>
       atualizarPreviewLatex();
     }
 
-    /* MARCADOR DE ÂNGULO INTERNO: baseado nos vértices reais do polígono.
-       Permite várias marcações internas no mesmo desenho. */
     function svgMarcaAngulo(vx, vy, x1, y1, x2, y2, rotulo, raio = 15) {
       if (!rotulo) return '';
 
@@ -2952,16 +2846,12 @@ Proporção de ocorrências"></textarea>
       let texto = String(valor || '').trim();
       if (!texto) return '';
 
-      // Apenas valores exclusivamente numéricos recebem o símbolo de grau.
-      // Letras/símbolos (x, y, a, α etc.) nunca recebem ° automaticamente.
       const numerico = /^[+-]?\d+(?:[.,]\d+)?(?:\s*°)?$/;
       if (numerico.test(texto)) {
         texto = texto.replace(/\s*°\s*$/, '');
         return texto + '°';
       }
 
-      // Se o usuário digitou uma letra acompanhada de °, remove o grau.
-      // Assim: x → x, x° → x, y → y, α° → α.
       texto = texto.replace(/\s*°\s*$/u, '');
       return texto;
     }
@@ -2993,311 +2883,304 @@ Proporção de ocorrências"></textarea>
     }
 
     function geradorSVGFigura(tipo, base, altura, extra, angulos = []) {
-  const b = base ? base.trim() : "";
-  const h = altura ? altura.trim() : "";
-  const e = extra ? extra.trim() : "";
-  // Padroniza a chave para evitar falhas de grafia
-  const t = tipo ? tipo.trim().toLowerCase() : "";
+      const b = base ? base.trim() : "";
+      const h = altura ? altura.trim() : "";
+      const e = extra ? extra.trim() : "";
+      const t = tipo ? tipo.trim().toLowerCase() : "";
 
-  switch (t) {
-    case "quadrado":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="120" height="120" viewBox="0 0 120 120" style="background:#fff; border-radius:4px;">
-          <rect x="25" y="20" width="70" height="70" fill="none" stroke="#1b365d" stroke-width="2"/>
-          ${marcasAngulosPoligono([[25,20],[95,20],[95,90],[25,90]], angulos, 16)}
-          ${b ? `<text x="60" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-        </svg>
-      </div>`;
+      switch (t) {
+        case "quadrado":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="120" height="120" viewBox="0 0 120 120" style="background:#fff; border-radius:4px;">
+              <rect x="25" y="20" width="70" height="70" fill="none" stroke="#1b365d" stroke-width="2"/>
+              ${marcasAngulosPoligono([[25,20],[95,20],[95,90],[25,90]], angulos, 16)}
+              ${b ? `<text x="60" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "retangulo":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="160" height="100" viewBox="0 0 160 100" style="background:#fff; border-radius:4px;">
-          <rect x="25" y="20" width="110" height="60" fill="none" stroke="#1b365d" stroke-width="2"/>
-          ${marcasAngulosPoligono([[25,20],[135,20],[135,80],[25,80]], angulos, 16)}
-          ${b ? `<text x="80" y="94" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<text x="15" y="54" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
+        case "retangulo":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="160" height="100" viewBox="0 0 160 100" style="background:#fff; border-radius:4px;">
+              <rect x="25" y="20" width="110" height="60" fill="none" stroke="#1b365d" stroke-width="2"/>
+              ${marcasAngulosPoligono([[25,20],[135,20],[135,80],[25,80]], angulos, 16)}
+              ${b ? `<text x="80" y="94" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<text x="15" y="54" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "triangulo_retangulo":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="160" height="110" viewBox="0 0 160 110" style="background:#fff; border-radius:4px;">
-          <polygon points="25,90 135,90 25,20" fill="none" stroke="#1b365d" stroke-width="2"/>
-          ${marcasAngulosPoligono([[25,90],[135,90],[25,20]], angulos, 16)}
-          <rect x="25" y="80" width="10" height="10" fill="none" stroke="#1b365d" stroke-width="1"/>
-          <circle cx="30" cy="85" r="1.5" fill="#1b365d"/>
-          ${b ? `<text x="80" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<text x="14" y="58" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${h}</text>` : ''}
-          ${e ? `<text x="90" y="50" font-size="10" fill="#2b6cb0" text-anchor="middle">${e}</text>` : ''}
-        </svg>
-      </div>`;
+        case "triangulo_retangulo":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="160" height="110" viewBox="0 0 160 110" style="background:#fff; border-radius:4px;">
+              <polygon points="25,90 135,90 25,20" fill="none" stroke="#1b365d" stroke-width="2"/>
+              ${marcasAngulosPoligono([[25,90],[135,90],[25,20]], angulos, 16)}
+              <rect x="25" y="80" width="10" height="10" fill="none" stroke="#1b365d" stroke-width="1"/>
+              <circle cx="30" cy="85" r="1.5" fill="#1b365d"/>
+              ${b ? `<text x="80" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<text x="14" y="58" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${h}</text>` : ''}
+              ${e ? `<text x="90" y="50" font-size="10" fill="#2b6cb0" text-anchor="middle">${e}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "triangulo_equilatero":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="160" height="110" viewBox="0 0 160 110" style="background:#fff; border-radius:4px;">
-          <polygon points="25,90 135,90 80,20" fill="none" stroke="#1b365d" stroke-width="2"/>
-          ${marcasAngulosPoligono([[25,90],[135,90],[80,20]], angulos, 15)}
-          ${h ? `<line x1="80" y1="20" x2="80" y2="90" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
-          ${b ? `<text x="80" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<text x="72" y="58" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
+        case "triangulo_equilatero":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="160" height="110" viewBox="0 0 160 110" style="background:#fff; border-radius:4px;">
+              <polygon points="25,90 135,90 80,20" fill="none" stroke="#1b365d" stroke-width="2"/>
+              ${marcasAngulosPoligono([[25,90],[135,90],[80,20]], angulos, 15)}
+              ${h ? `<line x1="80" y1="20" x2="80" y2="90" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
+              ${b ? `<text x="80" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<text x="72" y="58" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "triangulo_isosceles":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="160" height="120" viewBox="0 0 160 120" style="background:#fff; border-radius:4px;">
-          <polygon points="45,100 115,100 80,10" fill="none" stroke="#1b365d" stroke-width="2"/>
-          ${marcasAngulosPoligono([[45,100],[115,100],[80,10]], angulos, 15)}
-          ${h ? `<line x1="80" y1="10" x2="80" y2="100" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
-          ${b ? `<text x="80" y="115" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<text x="72" y="60" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
-          ${e ? `<text x="108" y="55" font-size="10" fill="#2b6cb0" text-anchor="middle">${e}</text>` : ''}
-        </svg>
-      </div>`;
+        case "triangulo_isosceles":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="160" height="120" viewBox="0 0 160 120" style="background:#fff; border-radius:4px;">
+              <polygon points="45,100 115,100 80,10" fill="none" stroke="#1b365d" stroke-width="2"/>
+              ${marcasAngulosPoligono([[45,100],[115,100],[80,10]], angulos, 15)}
+              ${h ? `<line x1="80" y1="10" x2="80" y2="100" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
+              ${b ? `<text x="80" y="115" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<text x="72" y="60" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
+              ${e ? `<text x="108" y="55" font-size="10" fill="#2b6cb0" text-anchor="middle">${e}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "triangulo_escaleno":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="160" height="110" viewBox="0 0 160 110" style="background:#fff; border-radius:4px;">
-          <polygon points="15,90 145,90 55,20" fill="none" stroke="#1b365d" stroke-width="2"/>
-          ${marcasAngulosPoligono([[15,90],[145,90],[55,20]], angulos, 16)}
-          ${h ? `<line x1="55" y1="20" x2="55" y2="90" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
-          ${b ? `<text x="80" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<text x="47" y="58" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
+        case "triangulo_escaleno":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="160" height="110" viewBox="0 0 160 110" style="background:#fff; border-radius:4px;">
+              <polygon points="15,90 145,90 55,20" fill="none" stroke="#1b365d" stroke-width="2"/>
+              ${marcasAngulosPoligono([[15,90],[145,90],[55,20]], angulos, 16)}
+              ${h ? `<line x1="55" y1="20" x2="55" y2="90" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
+              ${b ? `<text x="80" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<text x="47" y="58" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "trapezio_retangulo":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="160" height="110" viewBox="0 0 160 110" style="background:#fff; border-radius:4px;">
-          <polygon points="25,90 135,90 95,25 25,25" fill="none" stroke="#1b365d" stroke-width="2"/>
-         ${marcasAngulosPoligono([[25,90],[135,90],[95,25],[25,25]], angulos, 16)}
-          ${b ? `<text x="80" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${e ? `<text x="60" y="18" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${e}</text>` : ''}
-          ${h ? `<text x="14" y="60" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
+        case "trapezio_retangulo":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="160" height="110" viewBox="0 0 160 110" style="background:#fff; border-radius:4px;">
+              <polygon points="25,90 135,90 95,25 25,25" fill="none" stroke="#1b365d" stroke-width="2"/>
+             ${marcasAngulosPoligono([[25,90],[135,90],[95,25],[25,25]], angulos, 16)}
+              ${b ? `<text x="80" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${e ? `<text x="60" y="18" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${e}</text>` : ''}
+              ${h ? `<text x="14" y="60" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "trapezio_isosceles":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="180" height="110" viewBox="0 0 180 110" style="background:#fff; border-radius:4px;">
-          <polygon points="20,90 160,90 125,25 55,25" fill="none" stroke="#1b365d" stroke-width="2"/>
-          ${marcasAngulosPoligono([[20,90],[160,90],[125,25],[55,25]], angulos, 16)}
-          ${h ? `<line x1="90" y1="25" x2="90" y2="90" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
-          ${b ? `<text x="90" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${e ? `<text x="90" y="18" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${e}</text>` : ''}
-          ${h ? `<text x="98" y="60" font-size="11" fill="#c53030" text-anchor="start" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
-      case "paralelogramo":
-  return `<div style="text-align:center; margin: 10px 0;">
-    <svg width="180" height="110" viewBox="0 0 180 110" style="background:#fff; border-radius:4px;">
-      <polygon points="25,90 135,90 155,25 45,25"
-        fill="none" stroke="#1b365d" stroke-width="2"/>
+        case "trapezio_isosceles":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="180" height="110" viewBox="0 0 180 110" style="background:#fff; border-radius:4px;">
+              <polygon points="20,90 160,90 125,25 55,25" fill="none" stroke="#1b365d" stroke-width="2"/>
+              ${marcasAngulosPoligono([[20,90],[160,90],[125,25],[55,25]], angulos, 16)}
+              ${h ? `<line x1="90" y1="25" x2="90" y2="90" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
+              ${b ? `<text x="90" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${e ? `<text x="90" y="18" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${e}</text>` : ''}
+              ${h ? `<text x="98" y="60" font-size="11" fill="#c53030" text-anchor="start" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
+          
+        case "paralelogramo":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="180" height="110" viewBox="0 0 180 110" style="background:#fff; border-radius:4px;">
+              <polygon points="25,90 135,90 155,25 45,25" fill="none" stroke="#1b365d" stroke-width="2"/>
+              ${marcasAngulosPoligono([[25,90],[135,90],[155,25],[45,25]], angulos, 16)}
+              ${h ? `<line x1="45" y1="25" x2="45" y2="90" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
+              ${b ? `<text x="80" y="105" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<text x="55" y="61" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-      ${marcasAngulosPoligono([[25,90],[135,90],[155,25],[45,25]], angulos, 16)}
+        case "losango":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="140" height="120" viewBox="0 0 140 120" style="background:#fff; border-radius:4px;">
+              <polygon points="70,10 125,60 70,110 15,60" fill="none" stroke="#1b365d" stroke-width="2"/>
+              ${marcasAngulosPoligono([[70,10],[125,60],[70,110],[15,60]], angulos, 15)}
+              ${b ? `<line x1="15" y1="60" x2="125" y2="60" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
+              ${h ? `<line x1="70" y1="10" x2="70" y2="110" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
+              ${b ? `<text x="100" y="53" font-size="10" fill="#c53030" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<text x="78" y="35" font-size="10" fill="#2b6cb0" text-anchor="start" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-      ${h ? `<line x1="45" y1="25" x2="45" y2="90"
-        stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
+        case "circulo":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="120" height="120" viewBox="0 0 120 120" style="background:#fff; border-radius:4px;">
+              <circle cx="60" cy="60" r="45" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <circle cx="60" cy="60" r="3" fill="#1b365d"/>
+              ${b ? `
+                <line x1="60" y1="60" x2="105" y2="60" stroke="#c53030" stroke-width="1.5"/>
+                <text x="82" y="53" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${b}</text>
+              ` : ''}
+            </svg>
+          </div>`;
 
-      ${b ? `<text x="80" y="105" font-size="11"
-        fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+        case "cubo":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="140" height="140" viewBox="0 0 140 140" style="background:#fff; border-radius:4px;">
+              <rect x="25" y="45" width="60" height="60" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <rect x="50" y="20" width="60" height="60" fill="none" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
+              <line x1="25" y1="45" x2="50" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="85" y1="45" x2="110" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="25" y1="105" x2="50" y2="80" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
+              <line x1="85" y1="105" x2="110" y2="80" stroke="#1b365d" stroke-width="2"/>
+              ${b ? `<text x="55" y="122" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<text x="15" y="80" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${h}</text>` : ''}
+              ${e ? `<text x="103" y="55" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${e}</text>` : ''}
+            </svg>
+          </div>`;
 
-      ${h ? `<text x="55" y="61" font-size="11"
-        fill="#c53030" text-anchor="middle" font-weight="bold">${h}</text>` : ''}
-    </svg>
-  </div>`;
-    case "losango":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="140" height="120" viewBox="0 0 140 120" style="background:#fff; border-radius:4px;">
-          <polygon points="70,10 125,60 70,110 15,60" fill="none" stroke="#1b365d" stroke-width="2"/>
-          ${marcasAngulosPoligono([[70,10],[125,60],[70,110],[15,60]], angulos, 15)}
-          ${b ? `<line x1="15" y1="60" x2="125" y2="60" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
-          ${h ? `<line x1="70" y1="10" x2="70" y2="110" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
-          ${b ? `<text x="100" y="53" font-size="10" fill="#c53030" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<text x="78" y="35" font-size="10" fill="#2b6cb0" text-anchor="start" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
+        case "paralelepipedo":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="160" height="130" viewBox="0 0 160 130" style="background:#fff; border-radius:4px;">
+              <rect x="20" y="45" width="85" height="50" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <rect x="45" y="20" width="85" height="50" fill="none" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
+              <line x1="20" y1="45" x2="45" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="105" y1="45" x2="130" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="20" y1="95" x2="45" y2="70" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
+              <line x1="105" y1="95" x2="130" y2="70" stroke="#1b365d" stroke-width="2"/>
+              ${b ? `<text x="62" y="112" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<text x="12" y="73" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${h}</text>` : ''}
+              ${e ? `<text x="122" y="52" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${e}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "circulo":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="120" height="120" viewBox="0 0 120 120" style="background:#fff; border-radius:4px;">
-          <circle cx="60" cy="60" r="45" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <circle cx="60" cy="60" r="3" fill="#1b365d"/>
-          ${b ? `
-            <line x1="60" y1="60" x2="105" y2="60" stroke="#c53030" stroke-width="1.5"/>
-            <text x="82" y="53" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${b}</text>
-          ` : ''}
-        </svg>
-      </div>`;
+        case "cilindro":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="160" height="140" viewBox="0 0 160 140" style="background:#fff; border-radius:4px;">
+              <ellipse cx="80" cy="30" rx="40" ry="12" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <path d="M 40,30 L 40,105 A 40 12 0 0 0 120,105 L 120,30" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <path d="M 40,105 A 40 12 0 0 1 120,105" fill="none" stroke="#1b365d" stroke-width="1.5" stroke-dasharray="3,3"/>
+              <circle cx="80" cy="105" r="2" fill="#c53030"/>
+              ${b ? `
+                <line x1="80" y1="105" x2="120" y2="105" stroke="#c53030" stroke-width="1.5" stroke-dasharray="2,2"/>
+                <text x="100" y="100" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${b}</text>
+              ` : ''}
+              ${h ? `<text x="130" y="70" font-size="11" fill="#1b365d" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "cubo":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="140" height="140" viewBox="0 0 140 140" style="background:#fff; border-radius:4px;">
-          <rect x="25" y="45" width="60" height="60" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <rect x="50" y="20" width="60" height="60" fill="none" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
-          <line x1="25" y1="45" x2="50" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="85" y1="45" x2="110" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="25" y1="105" x2="50" y2="80" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
-          <line x1="85" y1="105" x2="110" y2="80" stroke="#1b365d" stroke-width="2"/>
-          ${b ? `<text x="55" y="122" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<text x="15" y="80" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${h}</text>` : ''}
-          ${e ? `<text x="103" y="55" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${e}</text>` : ''}
-        </svg>
-      </div>`;
+        case "cone":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="150" height="140" viewBox="0 0 150 140" style="background:#fff; border-radius:4px;">
+              <path d="M 35,105 A 40 12 0 0 0 115,105" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <path d="M 35,105 A 40 12 0 0 1 115,105" fill="none" stroke="#1b365d" stroke-width="1.5" stroke-dasharray="3,3"/>
+              <line x1="35" y1="105" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="115" y1="105" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <circle cx="75" cy="105" r="2" fill="#c53030"/>
+              ${h ? `<line x1="75" y1="20" x2="75" y2="105" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
+              ${h ? `<text x="67" y="65" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
+              ${b ? `
+                <line x1="75" y1="105" x2="115" y2="105" stroke="#c53030" stroke-width="1.5" stroke-dasharray="2,2"/>
+                <text x="95" y="100" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${b}</text>
+              ` : ''}
+            </svg>
+          </div>`;
 
-    case "paralelepipedo":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="160" height="130" viewBox="0 0 160 130" style="background:#fff; border-radius:4px;">
-          <rect x="20" y="45" width="85" height="50" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <rect x="45" y="20" width="85" height="50" fill="none" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
-          <line x1="20" y1="45" x2="45" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="105" y1="45" x2="130" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="20" y1="95" x2="45" y2="70" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
-          <line x1="105" y1="95" x2="130" y2="70" stroke="#1b365d" stroke-width="2"/>
-          ${b ? `<text x="62" y="112" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<text x="12" y="73" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${h}</text>` : ''}
-          ${e ? `<text x="122" y="52" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${e}</text>` : ''}
-        </svg>
-      </div>`;
+        case "prisma_triangular":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="150" height="130" viewBox="0 0 150 130" style="background:#fff; border-radius:4px;">
+              <polygon points="30,110 90,110 60,75" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <polygon points="50,45 110,45 80,10" fill="none" stroke="#1b365d" stroke-width="1.5" stroke-dasharray="2,2"/>
+              <line x1="30" y1="110" x2="50" y2="45" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
+              <line x1="90" y1="110" x2="110" y2="45" stroke="#1b365d" stroke-width="2"/>
+              <line x1="60" y1="75" x2="80" y2="10" stroke="#1b365d" stroke-width="2"/>
+              ${b ? `<text x="60" y="124" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<text x="108" y="80" font-size="11" fill="#1b365d" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "cilindro":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="160" height="140" viewBox="0 0 160 140" style="background:#fff; border-radius:4px;">
-          <ellipse cx="80" cy="30" rx="40" ry="12" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <path d="M 40,30 L 40,105 A 40 12 0 0 0 120,105 L 120,30" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <path d="M 40,105 A 40 12 0 0 1 120,105" fill="none" stroke="#1b365d" stroke-width="1.5" stroke-dasharray="3,3"/>
-          <circle cx="80" cy="105" r="2" fill="#c53030"/>
-          ${b ? `
-            <line x1="80" y1="105" x2="120" y2="105" stroke="#c53030" stroke-width="1.5" stroke-dasharray="2,2"/>
-            <text x="100" y="100" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${b}</text>
-          ` : ''}
-          ${h ? `<text x="130" y="70" font-size="11" fill="#1b365d" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
+        case "prisma_quadrangular":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="150" height="140" viewBox="0 0 150 140" style="background:#fff; border-radius:4px;">
+              <polygon points="25,115 85,115 105,95 45,95" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <polygon points="25,45 85,45 105,25 45,25" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <line x1="25" y1="115" x2="25" y2="45" stroke="#1b365d" stroke-width="2"/>
+              <line x1="85" y1="115" x2="85" y2="45" stroke="#1b365d" stroke-width="2"/>
+              <line x1="105" y1="95" x2="105" y2="25" stroke="#1b365d" stroke-width="2"/>
+              <line x1="45" y1="95" x2="45" y2="25" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
+              ${b ? `<text x="55" y="128" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<text x="15" y="80" font-size="11" fill="#1b365d" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "cone":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="150" height="140" viewBox="0 0 150 140" style="background:#fff; border-radius:4px;">
-          <path d="M 35,105 A 40 12 0 0 0 115,105" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <path d="M 35,105 A 40 12 0 0 1 115,105" fill="none" stroke="#1b365d" stroke-width="1.5" stroke-dasharray="3,3"/>
-          <line x1="35" y1="105" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="115" y1="105" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <circle cx="75" cy="105" r="2" fill="#c53030"/>
-          ${h ? `<line x1="75" y1="20" x2="75" y2="105" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
-          ${h ? `<text x="67" y="65" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
-          ${b ? `
-            <line x1="75" y1="105" x2="115" y2="105" stroke="#c53030" stroke-width="1.5" stroke-dasharray="2,2"/>
-            <text x="95" y="100" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${b}</text>
-          ` : ''}
-        </svg>
-      </div>`;
+        case "prisma_hexagonal":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="160" height="140" viewBox="0 0 160 140" style="background:#fff; border-radius:4px;">
+              <polygon points="40,120 70,120 90,105 70,90 40,90 20,105" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <polygon points="40,50 70,50 90,35 70,20 40,20 20,35" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <line x1="20" y1="105" x2="20" y2="35" stroke="#1b365d" stroke-width="2"/>
+              <line x1="40" y1="120" x2="40" y2="50" stroke="#1b365d" stroke-width="2"/>
+              <line x1="70" y1="120" x2="70" y2="50" stroke="#1b365d" stroke-width="2"/>
+              <line x1="90" y1="105" x2="90" y2="35" stroke="#1b365d" stroke-width="2"/>
+              ${b ? `<text x="55" y="133" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<text x="12" y="75" font-size="11" fill="#1b365d" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "prisma_triangular":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="150" height="130" viewBox="0 0 150 130" style="background:#fff; border-radius:4px;">
-          <polygon points="30,110 90,110 60,75" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <polygon points="50,45 110,45 80,10" fill="none" stroke="#1b365d" stroke-width="1.5" stroke-dasharray="2,2"/>
-          <line x1="30" y1="110" x2="50" y2="45" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
-          <line x1="90" y1="110" x2="110" y2="45" stroke="#1b365d" stroke-width="2"/>
-          <line x1="60" y1="75" x2="80" y2="10" stroke="#1b365d" stroke-width="2"/>
-          ${b ? `<text x="60" y="124" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<text x="108" y="80" font-size="11" fill="#1b365d" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
+        case "piramide_triangular":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="150" height="130" viewBox="0 0 150 130" style="background:#fff; border-radius:4px;">
+              <polygon points="25,105 115,105 75,80" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <line x1="25" y1="105" x2="70" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="115" y1="105" x2="70" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="75" y1="80" x2="70" y2="20" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
+              ${b ? `<text x="70" y="120" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<line x1="70" y1="20" x2="70" y2="92" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
+              ${h ? `<text x="63" y="60" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "prisma_quadrangular":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="150" height="140" viewBox="0 0 150 140" style="background:#fff; border-radius:4px;">
-          <polygon points="25,115 85,115 105,95 45,95" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <polygon points="25,45 85,45 105,25 45,25" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <line x1="25" y1="115" x2="25" y2="45" stroke="#1b365d" stroke-width="2"/>
-          <line x1="85" y1="115" x2="85" y2="45" stroke="#1b365d" stroke-width="2"/>
-          <line x1="105" y1="95" x2="105" y2="25" stroke="#1b365d" stroke-width="2"/>
-          <line x1="45" y1="95" x2="45" y2="25" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
-          ${b ? `<text x="55" y="128" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<text x="15" y="80" font-size="11" fill="#1b365d" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
+        case "piramide_quadrada":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="150" height="130" viewBox="0 0 150 130" style="background:#fff; border-radius:4px;">
+              <polygon points="30,105 95,105 120,85 55,85" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <line x1="30" y1="105" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="95" y1="105" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="120" y1="85" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="55" y1="85" x2="75" y2="20" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
+              ${b ? `<text x="62" y="120" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<line x1="75" y1="20" x2="75" y2="95" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
+              ${h ? `<text x="68" y="60" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "prisma_hexagonal":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="160" height="140" viewBox="0 0 160 140" style="background:#fff; border-radius:4px;">
-          <polygon points="40,120 70,120 90,105 70,90 40,90 20,105" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <polygon points="40,50 70,50 90,35 70,20 40,20 20,35" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <line x1="20" y1="105" x2="20" y2="35" stroke="#1b365d" stroke-width="2"/>
-          <line x1="40" y1="120" x2="40" y2="50" stroke="#1b365d" stroke-width="2"/>
-          <line x1="70" y1="120" x2="70" y2="50" stroke="#1b365d" stroke-width="2"/>
-          <line x1="90" y1="105" x2="90" y2="35" stroke="#1b365d" stroke-width="2"/>
-          ${b ? `<text x="55" y="133" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<text x="12" y="75" font-size="11" fill="#1b365d" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
+        case "piramide_hexagonal":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="160" height="140" viewBox="0 0 160 140" style="background:#fff; border-radius:4px;">
+              <polygon points="30,115 60,120 100,115 120,100 80,90 40,95" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <line x1="30" y1="115" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="60" y1="120" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="100" y1="115" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="120" y1="100" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
+              <line x1="80" y1="90" x2="75" y2="20" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
+              <line x1="40" y1="95" x2="75" y2="20" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
+              ${b ? `<text x="80" y="133" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
+              ${h ? `<line x1="75" y1="20" x2="75" y2="105" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
+              ${h ? `<text x="68" y="65" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
+            </svg>
+          </div>`;
 
-    case "piramide_triangular":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="150" height="130" viewBox="0 0 150 130" style="background:#fff; border-radius:4px;">
-          <polygon points="25,105 115,105 75,80" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <line x1="25" y1="105" x2="70" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="115" y1="105" x2="70" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="75" y1="80" x2="70" y2="20" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
-          ${b ? `<text x="70" y="120" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<line x1="70" y1="20" x2="70" y2="92" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
-          ${h ? `<text x="63" y="60" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
+        case "esfera":
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="130" height="130" viewBox="0 0 130 130" style="background:#fff; border-radius:4px;">
+              <circle cx="65" cy="65" r="45" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <ellipse cx="65" cy="65" rx="45" ry="14" fill="none" stroke="#1b365d" stroke-width="1.5" stroke-dasharray="3,3"/>
+              <circle cx="65" cy="65" r="2.5" fill="#1b365d"/>
+              ${b ? `
+                <line x1="65" y1="65" x2="110" y2="65" stroke="#c53030" stroke-width="1.5"/>
+                <text x="88" y="58" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${b}</text>
+              ` : ''}
+            </svg>
+          </div>`;
 
-    case "piramide_quadrada":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="150" height="130" viewBox="0 0 150 130" style="background:#fff; border-radius:4px;">
-          <polygon points="30,105 95,105 120,85 55,85" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <line x1="30" y1="105" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="95" y1="105" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="120" y1="85" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="55" y1="85" x2="75" y2="20" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
-          ${b ? `<text x="62" y="120" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<line x1="75" y1="20" x2="75" y2="95" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
-          ${h ? `<text x="68" y="60" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
-
-    case "piramide_hexagonal":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="160" height="140" viewBox="0 0 160 140" style="background:#fff; border-radius:4px;">
-          <polygon points="30,115 60,120 100,115 120,100 80,90 40,95" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <line x1="30" y1="115" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="60" y1="120" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="100" y1="115" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="120" y1="100" x2="75" y2="20" stroke="#1b365d" stroke-width="2"/>
-          <line x1="80" y1="90" x2="75" y2="20" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
-          <line x1="40" y1="95" x2="75" y2="20" stroke="#1b365d" stroke-dasharray="2,2" stroke-width="1.5"/>
-          ${b ? `<text x="80" y="133" font-size="11" fill="#1b365d" text-anchor="middle" font-weight="bold">${b}</text>` : ''}
-          ${h ? `<line x1="75" y1="20" x2="75" y2="105" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,3"/>` : ''}
-          ${h ? `<text x="68" y="65" font-size="11" fill="#c53030" text-anchor="end" font-weight="bold">${h}</text>` : ''}
-        </svg>
-      </div>`;
-
-    case "esfera":
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="130" height="130" viewBox="0 0 130 130" style="background:#fff; border-radius:4px;">
-          <circle cx="65" cy="65" r="45" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <ellipse cx="65" cy="65" rx="45" ry="14" fill="none" stroke="#1b365d" stroke-width="1.5" stroke-dasharray="3,3"/>
-          <circle cx="65" cy="65" r="2.5" fill="#1b365d"/>
-          ${b ? `
-            <line x1="65" y1="65" x2="110" y2="65" stroke="#c53030" stroke-width="1.5"/>
-            <text x="88" y="58" font-size="11" fill="#c53030" text-anchor="middle" font-weight="bold">${b}</text>
-          ` : ''}
-        </svg>
-      </div>`;
-
-    default:
-      return `<div style="text-align:center; margin: 10px 0;">
-        <svg width="150" height="100" viewBox="0 0 150 100" style="background:#fff; border-radius:4px;">
-          <rect x="20" y="20" width="110" height="60" fill="none" stroke="#1b365d" stroke-width="2"/>
-          <text x="75" y="55" font-size="12" fill="#1b365d" text-anchor="middle" font-weight="bold">${tipo.toUpperCase()}</text>
-        </svg>
-      </div>`;
-  }
-}
+        default:
+          return `<div style="text-align:center; margin: 10px 0;">
+            <svg width="150" height="100" viewBox="0 0 150 100" style="background:#fff; border-radius:4px;">
+              <rect x="20" y="20" width="110" height="60" fill="none" stroke="#1b365d" stroke-width="2"/>
+              <text x="75" y="55" font-size="12" fill="#1b365d" text-anchor="middle" font-weight="bold">${tipo.toUpperCase()}</text>
+            </svg>
+          </div>`;
+      }
+    }
   </script>
 </body>
 </html>
