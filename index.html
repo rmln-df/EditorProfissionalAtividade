@@ -511,7 +511,7 @@
 
 <body>
   <div id="telaInicial">
-    <h0>📚</h0>
+    <div style="font-size:clamp(60px,10vw,80px);margin-bottom:10px;text-align:center;">📚</div>
     <h1>EDITOR DE ATIVIDADES</h1>
     <h2>Editor Profissional</h2>
     <p>Versão 5.0 - Numeração Automática</p>
@@ -1034,12 +1034,13 @@ Proporção de ocorrências"></textarea>
       const simbolosMoeda = [];
 
       html = html.replace(/R\$(?=\s*\d)/gi, function(match) {
-        const marcador = `MOEDA${simbolosMoeda.length}`;
+        const marcador = `__MOEDA_${simbolosMoeda.length}__`;
         simbolosMoeda.push(match);
         return marcador;
       });
 
       html = html.replace(/\$\$(.*?)\$\$/gs, function(match, expr) {
+        if (typeof katex === 'undefined') return '<div style="font-family:monospace;background:#f8fafc;padding:4px;border-radius:4px;">' + expr + '</div>';
         try {
           return katex.renderToString(expr, {
             displayMode: true,
@@ -1051,6 +1052,7 @@ Proporção de ocorrências"></textarea>
       });
 
       html = html.replace(/\$(.*?)\$/gs, function(match, expr) {
+        if (typeof katex === 'undefined') return '<code style="background:#f1f5f9;padding:1px 4px;border-radius:3px;">' + expr + '</code>';
         try {
           return katex.renderToString(expr, {
             displayMode: false,
@@ -1062,7 +1064,7 @@ Proporção de ocorrências"></textarea>
       });
 
       simbolosMoeda.forEach(function(simbolo, indice) {
-        const marcador = `MOEDA${indice}`;
+        const marcador = `__MOEDA_${indice}__`;
         html = html.split(marcador).join(simbolo);
       });
 
@@ -1155,15 +1157,174 @@ Proporção de ocorrências"></textarea>
       const textarea = document.getElementById("enunciado");
       if (!textarea) return;
       const origem = textarea.value;
-      const limpo = origem.replace(/<div style="text-align:center; margin:8px 0;"><img src="data:image[^"]+" alt="Figura da questão" style="[^"]+"><\/div>/g, "")
-        .replace(/<img data-enunciado-img="(?:esquerda|direita)" src="data:image[^"]+" alt="Figura da questão" style="[^"]+">/g, "")
-        .replace(/\n{3,}/g, "\n\n");
-      if (limpo === origem) {
-        alert("Não há imagens inseridas pelo botão para remover neste enunciado.");
+
+      const padroes = [
+        {
+          tipo: "Imagem anexada (centralizada)",
+          regex: /<div style="(?:display:block;\s*clear:both;\s*)?text-align:center;\s*margin:8px 0;"><img\b[^>]*src="data:image[^"]*"[^>]*><\/div>/gi
+        },
+        {
+          tipo: "Imagem anexada (lateral)",
+          regex: /<img\b[^>]*data-enunciado-img="(?:esquerda|direita)"[^>]*>/gi
+        },
+        {
+          tipo: "Figura geométrica",
+          regex: /<div style="text-align:\s*center;\s*margin:\s*10px 0;"><svg\b[\s\S]*?<\/svg><\/div>/gi
+        },
+        {
+          tipo: "Figura geométrica (SVG)",
+          regex: /<svg\b[\s\S]*?<\/svg>/gi
+        }
+      ];
+
+      const ocorrencias = [];
+      for (const p of padroes) {
+        p.regex.lastIndex = 0;
+        let m;
+        while ((m = p.regex.exec(origem)) !== null) {
+          const inicio = m.index;
+          const fim = inicio + m[0].length;
+          const sobrepoe = ocorrencias.some(existing => !(fim <= existing.inicio || inicio >= existing.fim));
+          if (!sobrepoe) {
+            let detalhe = p.tipo;
+            if (p.tipo.startsWith("Figura geométrica")) {
+              const textos = Array.from(m[0].matchAll(/<text\b[^>]*>([^<]+)<\/text>/gi))
+                .map(t => t[1].trim())
+                .filter(Boolean);
+              if (textos.length) {
+                detalhe += " — " + textos.slice(0, 3).join(", ");
+              }
+            }
+            ocorrencias.push({
+              inicio,
+              fim,
+              texto: m[0],
+              descricao: detalhe
+            });
+          }
+        }
+      }
+
+      ocorrencias.sort((a, b) => a.inicio - b.inicio);
+
+      if (ocorrencias.length === 0) {
+        alert("Não há imagens ou figuras inseridas pelo botão para remover neste enunciado.");
         return;
       }
-      textarea.value = limpo;
-      atualizarPreviewLatex();
+
+      const aplicarRemocaoPorIndice = (indiceAlvo) => {
+        const alvo = ocorrencias[indiceAlvo];
+        if (!alvo) return;
+        const atualizado = (origem.slice(0, alvo.inicio) + origem.slice(alvo.fim))
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+        textarea.value = atualizado;
+        atualizarPreviewLatex();
+      };
+
+      if (ocorrencias.length === 1) {
+        aplicarRemocaoPorIndice(0);
+        return;
+      }
+
+      const modalExistente = document.getElementById("modalSeletorFiguraRemover");
+      if (modalExistente) modalExistente.remove();
+
+      const backdrop = document.createElement("div");
+      backdrop.id = "modalSeletorFiguraRemover";
+      backdrop.style.cssText = [
+        "position:fixed",
+        "inset:0",
+        "background:rgba(15,23,42,0.65)",
+        "z-index:100000",
+        "display:flex",
+        "align-items:center",
+        "justify-content:center",
+        "padding:16px"
+      ].join(";");
+
+      const caixa = document.createElement("div");
+      caixa.style.cssText = [
+        "background:#ffffff",
+        "color:#1e293b",
+        "width:100%",
+        "max-width:420px",
+        "border-radius:12px",
+        "padding:16px",
+        "box-shadow:0 12px 30px rgba(0,0,0,0.35)",
+        "max-height:85vh",
+        "overflow-y:auto"
+      ].join(";");
+
+      const tituloEl = document.createElement("div");
+      tituloEl.style.cssText = "font-weight:bold; font-size:11pt; color:#1b365d; margin-bottom:6px;";
+      tituloEl.textContent = "Escolha qual figura ou imagem deletar";
+
+      const descEl = document.createElement("div");
+      descEl.style.cssText = "font-size:9pt; color:#475569; margin-bottom:12px; line-height:1.35;";
+      descEl.textContent = `Há ${ocorrencias.length} figuras/imagens neste enunciado. Toque na opção que deseja apagar:`;
+
+      const listaEl = document.createElement("div");
+      listaEl.style.cssText = "display:flex; flex-direction:column; gap:8px; margin-bottom:12px;";
+
+      ocorrencias.forEach((item, idx) => {
+        const btnItem = document.createElement("button");
+        btnItem.type = "button";
+        btnItem.style.cssText = [
+          "display:flex",
+          "align-items:center",
+          "justify-content:space-between",
+          "gap:8px",
+          "width:100%",
+          "text-align:left",
+          "padding:10px 12px",
+          "border-radius:8px",
+          "border:1px solid #cbd5e1",
+          "background:#f8fafc",
+          "color:#1e293b",
+          "font-size:9.5pt",
+          "font-weight:bold",
+          "cursor:pointer"
+        ].join(";");
+
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = `${idx + 1}. ${item.descricao}`;
+
+        const badgeSpan = document.createElement("span");
+        badgeSpan.textContent = "🗑️ Deletar";
+        badgeSpan.style.cssText = "background:#c53030; color:#ffffff; padding:4px 8px; border-radius:6px; font-size:8pt; flex-shrink:0;";
+
+        btnItem.appendChild(labelSpan);
+        btnItem.appendChild(badgeSpan);
+        btnItem.addEventListener("click", () => {
+          backdrop.remove();
+          aplicarRemocaoPorIndice(idx);
+        });
+        listaEl.appendChild(btnItem);
+      });
+
+      const btnCancelar = document.createElement("button");
+      btnCancelar.type = "button";
+      btnCancelar.textContent = "Cancelar";
+      btnCancelar.style.cssText = [
+        "width:100%",
+        "padding:10px",
+        "border:none",
+        "border-radius:8px",
+        "background:#334155",
+        "color:#ffffff",
+        "font-weight:bold",
+        "font-size:9.5pt",
+        "cursor:pointer"
+      ].join(";");
+      btnCancelar.addEventListener("click", () => backdrop.remove());
+
+      caixa.appendChild(tituloEl);
+      caixa.appendChild(descEl);
+      caixa.appendChild(listaEl);
+      caixa.appendChild(btnCancelar);
+      backdrop.appendChild(caixa);
+      document.body.appendChild(backdrop);
     }
 
     function inserirLatex(codigo) {
@@ -1692,7 +1853,6 @@ Proporção de ocorrências"></textarea>
     function cancelarEdicao() {
       questaoEmEdicaoId = null;
       questaoBancoEmEdicaoId = null;
-      questaoEmEdicaoBancoId = null;
       limparFormulario();
       document.getElementById("container-btn-salvar").innerHTML = `
         <button class="btn" id="btnSalvarQuestao" style="background:#1b365d; color:white; width:100%; padding: 12px; font-size: 11pt;" onclick="adicionarOuSalvarQuestao()">
